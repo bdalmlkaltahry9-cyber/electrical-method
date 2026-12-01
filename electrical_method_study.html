@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1728">
+<title>الطريقة الكهربائية | مبادئ الجيوفيزياء</title>
+<style>
+:root{--bg:#081321;--panel:#101f32;--panel2:#142840;--line:#29425c;--text:#edf5ff;--muted:#a9bdd2;--cyan:#42d6e8;--gold:#ffc66d;--green:#75dfb2;--red:#ff8e8e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#16324b 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}.shell{display:grid;grid-template-columns:265px 1fr;min-height:100vh}.side{position:sticky;top:0;height:100vh;overflow:auto;padding:25px 18px;background:#0b1929;border-left:1px solid var(--line)}.brand{font-weight:800;font-size:19px;line-height:1.5}.brand small{display:block;color:var(--cyan);font-size:12px;font-weight:500}.side nav{margin-top:24px;display:grid;gap:7px}.side nav a{padding:9px 12px;border-radius:10px;color:var(--muted);font-size:14px}.side nav a:hover,.side nav a.active{background:#17324b;color:white;border-right:3px solid var(--cyan)}.side-foot{font-size:11px;color:#718ba5;margin-top:30px}
+main{min-width:0;padding:28px clamp(16px,4vw,55px) 70px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.crumb{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:30px;padding:5px 12px;color:var(--cyan);font-size:12px}
+.hero{position:relative;overflow:hidden;border:1px solid #31506c;border-radius:24px;padding:clamp(24px,5vw,55px);background:linear-gradient(120deg,#102c43,#102137 58%,#17364a);min-height:310px}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border:1px solid #3e8294;border-radius:50%;left:-80px;top:-110px;box-shadow:0 0 0 28px #2b82901a,0 0 0 58px #2b829015}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.25;margin:12px 0}.hero p{color:#c4d6e8;max-width:650px}.hero .tag{color:var(--gold);font-size:13px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;background:var(--cyan);color:#06202b}button.secondary{background:#1c354d;color:var(--text);border:1px solid #3b5871}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 35px}.stat,.card{background:linear-gradient(145deg,#12243a,#0e1c2e);border:1px solid var(--line);border-radius:16px;padding:17px}.stat b{font-size:25px;color:var(--cyan);display:block}.stat span{font-size:12px;color:var(--muted)}
+section{scroll-margin-top:22px;margin:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:.3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:5px 0;color:#c0d0e0;font-size:14px}.num{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#183a50;color:var(--cyan);font-weight:bold;margin-left:8px}
+.note{border-right:3px solid var(--gold);background:#382e1e66;padding:12px 15px;border-radius:9px;color:#f4dfbd;font-size:13px;margin:15px 0}
+.formula{direction:ltr;text-align:center;background:#07111e;border:1px solid #28445d;border-radius:12px;padding:15px;margin:12px 0;font-family:Georgia,serif;font-size:clamp(17px,2.2vw,23px);color:#8deafa;overflow-x:auto}
+.formula small{display:block;font-family:Tahoma,Arial,sans-serif;color:var(--muted);font-size:12px;direction:rtl;margin-top:7px}
+table{width:100%;border-collapse:collapse;font-size:13px;overflow:hidden;border-radius:12px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}th{background:#19334c;color:#9deefa}td{background:#0e1d2f;color:#d3e0ec}
+.visual{background:linear-gradient(145deg,#11273b,#091624);border:1px solid #2b4b64;border-radius:18px;padding:15px;overflow:hidden}
+.scene{height:260px;position:relative;perspective:700px;overflow:hidden;border-radius:12px;background:linear-gradient(#102a40 0 45%,#624d38 45%,#332a25 100%)}
+.horizon{position:absolute;top:45%;height:2px;background:#9cc5d0;width:100%;opacity:.45}.ground{position:absolute;left:5%;right:5%;top:45%;height:145px;transform:rotateX(58deg);transform-origin:top;background:repeating-linear-gradient(0deg,#b68d5c22 0 2px,transparent 2px 24px),repeating-linear-gradient(90deg,#b68d5c22 0 2px,transparent 2px 35px);border:1px solid #c29a6a66}
+.electrode{position:absolute;top:31%;width:5px;height:78px;background:linear-gradient(90deg,#a5b7c6,#f1f6fa,#687d90);border-radius:3px;box-shadow:0 0 12px #4bd7eb88}.electrode:after{content:"";position:absolute;bottom:-19px;left:-7px;width:19px;height:19px;border-radius:50%;background:#42d6e8;filter:blur(7px)}
+.e1{left:16%}.e2{left:38%;height:60px;top:37%;background:#ffc66d}.e3{left:62%;height:60px;top:37%;background:#ffc66d}.e4{left:84%}
+.label3d{position:absolute;top:17%;font-size:12px;color:white;text-shadow:0 2px 5px #000}.l1{left:13%}.l2{left:35%}.l3{left:59%}.l4{left:81%}
+.flowline{position:absolute;left:16%;top:51%;width:68%;height:65px;border-top:2px dashed #46dcec;border-radius:50%;animation:flow 2s linear infinite;filter:drop-shadow(0 0 5px #42d6e8)}
+.flowline.two{top:58%;transform:scaleY(-1);animation-delay:-1s;border-color:#ffc66d}
+@keyframes flow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.visual-caption{font-size:12px;color:var(--muted);margin:10px 4px 0}
+.steps{counter-reset:step;display:grid;gap:10px}.step{position:relative;padding:13px 52px 13px 14px;border:1px solid var(--line);background:#102238;border-radius:12px}.step:before{counter-increment:step;content:counter(step);position:absolute;right:13px;top:14px;width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#1b4858;color:var(--cyan);font-weight:bold}
+details{background:#102238;border:1px solid var(--line);border-radius:12px;margin:9px 0;padding:12px 15px}summary{cursor:pointer;font-weight:bold}details p{color:#c1d1df;font-size:14px}
+.search{width:min(330px,100%);background:#0a1929;border:1px solid var(--line);padding:10px 13px;border-radius:10px;color:white;font:inherit}
+.quiz-q{font-weight:bold;margin-bottom:12px}.quiz-options{display:grid;gap:8px}.quiz-options button{background:#1a344d;color:#e5f1fb;text-align:right;font-weight:500}.quiz-options button.correct{background:#1d604c}.quiz-options button.wrong{background:#6c3438}.feedback{min-height:28px;color:var(--gold);font-size:13px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:#7891aa;font-size:12px;text-align:center}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:relative;height:auto;border-left:0;border-bottom:1px solid var(--line);padding:13px 16px}.side nav{display:flex;overflow:auto;margin-top:12px}.side nav a{white-space:nowrap}.side-foot{display:none}main{padding:18px 15px 50px}.stats{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.grid.three{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.hero{min-height:0}.section-head{align-items:flex-start;flex-direction:column}.scene{height:220px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand">مختصر الجيوفيزياء <small>الطريقة الكهربائية · Electric Method</small></div>
+ <nav id="nav">
+  <a href="#intro">نظرة عامة</a><a href="#classification">تصنيف الطرق</a><a href="#basics">المفاهيم الأساسية</a><a href="#laws">القوانين والمعادلات</a><a href="#factors">العوامل المؤثرة</a><a href="#wenner">تشكيل فنر</a><a href="#schl">تشكيل شلمبرجر</a><a href="#compare">المقارنة والتطبيقات</a><a href="#quiz">اختبر فهمك</a>
+ </nav>
+ <div class="side-foot">مبني على ملزمة مبادئ الجيوفيزياء · 11 صفحة</div>
+</aside>
+<main>
+ <div class="top"><div class="crumb">كلية النفط والمعادن / قسم النفط والغاز · مبادئ الجيوفيزياء</div><span class="pill">ملخص تفاعلي منظم</span></div>
+ <header class="hero" id="intro">
+  <div class="tag">GEOPHYSICS • ELECTRICAL SURVEY</div>
+  <h1>الطريقة الكهربائية</h1>
+  <p>ملخص متسلسل يشرح فكرة المسح الكهربائي، المفاهيم الأساسية، القوانين، العوامل المؤثرة، وترتيبات الأقطاب فنر وشلمبرجر، مع نموذج بصري متحرك لمسارات التيار.</p>
+  <div class="hero-actions"><a href="#basics"><button>ابدأ الدراسة ↓</button></a><button class="secondary" onclick="window.print()">طباعة الملخص</button></div>
+ </header>
+ <div class="stats">
+  <div class="stat"><b>2</b><span>مصدران للتيار</span></div><div class="stat"><b>8</b><span>عوامل مؤثرة مذكورة</span></div><div class="stat"><b>2</b><span>ترتيبان رئيسيان للأقطاب</span></div><div class="stat"><b>11</b><span>صفحة في الملزمة</span></div>
+ </div>
+
+ <section id="classification">
+  <div class="section-head"><div><div class="eyebrow">01 · التصنيف</div><h2>ما الطريقة الكهربائية؟</h2><p>دراسة الحقول الكهربائية والكهرومغناطيسية في باطن الأرض.</p></div></div>
+  <div class="grid">
+   <article class="card"><h3><span class="num">1</span>التيار الصناعي Artificial Current</h3><p>يمرر تيار كهربائي صناعي إلى الأرض بواسطة أقطاب تيار، ثم تسجل فروق الجهد بواسطة أقطاب الجهد.</p><p><b>أهم الطرق:</b> المقاومية الكهربائية، الحث القطبي IP، الجهد المتساوي، والكهرومغناطيسية EM.</p></article>
+   <article class="card"><h3><span class="num">2</span>التيار الأرضي الطبيعي Telluric Current</h3><p>ينشأ بفعل الحث في المجال المغناطيسي للأرض، والجزيئات المشحونة في الأيونوسفير، أو التأثيرات الكهروكيميائية.</p><p><b>أهم الطرق:</b> الجهد الذاتي SP، التيار الأرضي-المغناطيسي، AFMAG، وVLF.</p></article>
+  </div>
+  <div class="note">تذكر: الملزمة تذكر أن طريقة المقاومية هي الأهم والأكثر استخداماً ضمن طرق التيار الصناعي؛ لسهولة استخدامها وكثرة تطبيقاتها ودقة القراءات.</div>
+  <h3>أين تستخدم؟</h3>
+  <div class="grid three">
+   <div class="card"><h3>المياه الجوفية</h3><p>تحديد أعماق المكامن، والتمييز بين المياه العذبة والمالحة.</p></div>
+   <div class="card"><h3>التكوينات الصخرية</h3><p>التمييز بين الصخور الرملية الحاملة للمياه والتكوينات الطينية، وتحديد حدود الطبقات.</p></div>
+   <div class="card"><h3>الخامات المعدنية</h3><p>الكشف عن خامات الكبريتيدات والخامات المعدنية الفلزية.</p></div>
+  </div>
+ </section>
+
+ <section id="basics">
+  <div class="section-head"><div><div class="eyebrow">02 · المفاهيم الأساسية</div><h2>المفاهيم التي يجب فهمها</h2><p>افهم الفرق بين المقاومة والمقاومية والتوصيلية قبل الانتقال إلى المعادلات.</p></div><input class="search" id="search" placeholder="ابحث في المفاهيم..." oninput="filterConcepts()"></div>
+  <div class="grid" id="concepts">
+   <article class="card concept"><h3>المقاومة الكهربائية R</h3><p>ممانعة الموصل لمرور التيار الكهربائي، وتقاس بالأوم (Ω). وفق قانون أوم: نسبة فرق الجهد إلى شدة التيار.</p></article>
+   <article class="card concept"><h3>المقاومية النوعية ρ</h3><p>خاصية للمادة تعبّر عن مدى مقاومتها لمرور التيار، ووحدتها أوم.متر (Ω·m). تتأثر بنوع الصخر ومحتوى المسامات من الماء والأملاح.</p></article>
+   <article class="card concept"><h3>التوصيلية σ</h3><p>مقلوب المقاومية؛ كلما زادت التوصيلية قلت المقاومية. وحدتها سيمنز/متر (S/m).</p><div class="formula">σ = 1 / ρ</div></article>
+   <article class="card concept"><h3>المقاومية الحقيقية</h3><p>تُستخلص في حالة الأرض المتجانسة؛ تبقى قيمة المقاومية ثابتة عند تغيير مواقع الأقطاب وثابت النشر.</p></article>
+   <article class="card concept"><h3>المقاومية الظاهرية ρa</h3><p>القيمة التي نحصل عليها عادة أثناء المسح الحقلي. تتغير بتغير ترتيب الأقطاب وثابت النشر، وتعكس تأثير الصخور المختلفة في حجم القياس.</p></article>
+   <article class="card concept"><h3>العامل الهندسي K</h3><p>ثابت النشر، وتعتمد قيمته على المسافات بين أقطاب التيار وأقطاب الجهد وترتيبها.</p></article>
+   <article class="card concept"><h3>أقطاب التيار C1 وC2</h3><p>قطبان يمرران التيار الكهربائي إلى الأرض؛ أحدهما موجب والآخر سالب.</p></article>
+   <article class="card concept"><h3>أقطاب الجهد P1 وP2</h3><p>قطبان يقاسان فرق الجهد بينهما بواسطة جهاز قياس الفولتية.</p></article>
+  </div>
+  <div class="note"><b>قاعدة تفسيرية مهمة:</b> المقاومية الظاهرية المنخفضة تشير غالباً إلى جسم جيد التوصيل، بينما ارتفاعها قد يشير إلى جسم ذي مقاومية عالية، مع مراعاة طبيعة الصخور وترتيب الأقطاب.</div>
+ </section>
+
+ <section id="laws">
+  <div class="section-head"><div><div class="eyebrow">03 · القوانين</div><h2>القوانين والمعادلات الأساسية</h2><p>رتبت بحسب تسلسل ظهورها في الملزمة. انتبه إلى الوحدات والرموز.</p></div></div>
+  <div class="card">
+   <h3>1. قانون أوم</h3><div class="formula">R = ΔV / I<small>R: المقاومة (Ω) · ΔV: فرق الجهد (V) · I: شدة التيار (A)</small></div>
+   <h3>2. قانون المقاومية لعينة صخرية</h3><div class="formula">ρ = (ΔV / I) × (A / L)<small>A: مساحة المقطع (m²) · L: طول العينة (m) · ρ: المقاومية (Ω·m)</small></div>
+   <h3>3. الجهد الناتج عن قطب تيار في وسط متجانس</h3><div class="formula">V = (ρ I) / (2πr)<small>r: المسافة بين قطب التيار ونقطة قياس الجهد.</small></div>
+   <h3>4. فرق الجهد بين قطبي الجهد</h3><div class="formula">ΔV = V<sub>P1</sub> − V<sub>P2</sub><small>يحسب الجهد عند كل قطب من تأثير قطبي التيار، ثم يؤخذ الفرق بين القراءتين.</small></div>
+   <h3>5. العلاقة العامة للمقاومية الظاهرية</h3><div class="formula">ρ<sub>a</sub> = K × (ΔV / I)<small>K: العامل الهندسي أو ثابت النشر، ويتحدد من هندسة ترتيب الأقطاب.</small></div>
+   <h3>6. العامل الهندسي K</h3><div class="formula">K = 2π / [ (1/r₁ − 1/r₂) − (1/R₁ − 1/R₂) ]<small>المسافات r₁ وr₂ وR₁ وR₂ تمثل المسافات الهندسية بين أقطاب التيار والجهد كما في رسم الملزمة، صفحة 6.</small></div>
+   <h3>7. مقاومية الماء وعلاقة الملوحة</h3><div class="formula">ρ ≈ 8.4 / M<small>M: درجة الملوحة بوحدة g/L. علاقة تجريبية عندما يكون تأثير كلوريد الصوديوم هو المسيطر.</small></div>
+   <h3>8. تصحيح المقاومية مع درجة الحرارة</h3><div class="formula">ρ<sub>t</sub> = ρ<sub>18</sub> / [1 + α(t − 18)]<small>ρt: المقاومية عند t °C · ρ18: المقاومية عند 18 °C · α: العامل الحراري. قيمة α لمحلول NaCl في الملزمة 0.026.</small></div>
+   <h3>9. تشكيل فنر Wenner</h3><div class="formula">ρ<sub>a</sub> = 2πa × (ΔV / I)<small>a: المسافة المتساوية بين كل قطبين متجاورين.</small></div>
+   <h3>10. شلمبرجر المتناظر</h3><div class="formula">ρ<sub>a</sub> = [π(L² − l²) / 2l] × (ΔV / I)<small>L: نصف المسافة بين قطبي التيار (AB/2) · l: نصف المسافة بين قطبي الجهد (MN/2).</small></div>
+  </div>
+  <div class="note">تنبيه دراسي: معادلة شلمبرجر أعلاه هي صيغة الترتيب المتناظر (X = 0) الظاهرة في الملزمة. أما الصيغة العامة في الصفحة 10 فتتضمن إزاحة X؛ راجع رسم الصفحة وتعريف الرموز عند حل سؤال يطلب الترتيب العام.</div>
+ </section>
+
+ <section id="factors">
+  <div class="section-head"><div><div class="eyebrow">04 · العوامل المؤثرة</div><h2>ما الذي يغيّر مقاومية الصخور؟</h2><p>احفظ اتجاه التأثير كما ورد في الملزمة.</p></div></div>
+  <div class="grid">
+   <div class="card"><h3>العوامل الثمانية</h3><div class="steps">
+    <div class="step">العوامل الجيولوجية والهيدروجيولوجية للمنطقة.</div><div class="step">التركيب المعدني للصخور.</div><div class="step">المسامية والإشباع المائي.</div><div class="step">التشقق والكسور.</div><div class="step">البنية والنسيج الصخري واتجاه المسارات.</div><div class="step">ملوحة المياه الجوفية.</div><div class="step">الرطوبة.</div><div class="step">درجة الحرارة.</div>
+   </div></div>
+   <div class="card"><h3>اتجاه التأثير المختصر</h3>
+    <table><thead><tr><th>عند زيادة العامل</th><th>المقاومية ρ</th></tr></thead><tbody>
+    <tr><td>الماء / الإشباع المائي</td><td>تنخفض ↓</td></tr><tr><td>ملوحة المياه</td><td>تنخفض ↓</td></tr><tr><td>درجة الحرارة</td><td>تنخفض ↓</td></tr><tr><td>المسامية (إذا كانت مملوءة بالماء)</td><td>تنخفض ↓</td></tr><tr><td>المعادن الطينية</td><td>تنخفض ↓</td></tr><tr><td>المعادن الفلزية</td><td>تنخفض ↓</td></tr>
+    </tbody></table>
+   </div>
+  </div>
+  <div class="note">سبب عام: زيادة الماء والأملاح الذائبة ترفع قابلية انتقال التيار الأيوني داخل المسامات. كما أن ارتفاع الحرارة يزيد حركة الشوارد فتقل المقاومية.</div>
+ </section>
+
+ <section id="wenner">
+  <div class="section-head"><div><div class="eyebrow">05 · ترتيب الأقطاب</div><h2>تشكيل فنر Wenner</h2><p>أربعة أقطاب على خط مستقيم وبمسافات متساوية.</p></div></div>
+  <div class="visual">
+   <div class="scene"><div class="ground"></div><div class="horizon"></div>
+    <div class="electrode e1"></div><div class="electrode e2"></div><div class="electrode e3"></div><div class="electrode e4"></div>
+    <span class="label3d l1">C1 (+)</span><span class="label3d l2">P1</span><span class="label3d l3">P2</span><span class="label3d l4">C2 (−)</span>
+    <div class="flowline"></div><div class="flowline two"></div>
+   </div><div class="visual-caption">رسم توضيحي متحرك: قطبا التيار عند الطرفين وقطبا الجهد في الوسط. الخطوط المتحركة تمثل تصوراً مبسطاً لمسار التيار داخل الأرض، وليست محاكاة عددية.</div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+   <div class="card"><h3>المسح الجانبي Lateral Survey</h3><p>تبقى المسافات بين الأقطاب ثابتة (a)، وتحرك المجموعة كلها على طول مسار المسح مع بقاء مركز التشكيل على المسار.</p><p><b>الاستخدام:</b> الكشف عن الصدوع والكسور والتكهفات والتراكيب القريبة من السطح.</p></div>
+   <div class="card"><h3>المسح العمودي VES</h3><p>يبقى مركز التشكيل ثابتاً عند نقطة القياس، وتزداد المسافات بين الأقطاب تدريجياً وبصورة متناظرة.</p><p><b>الاستخدام:</b> تحديد الحدود الفاصلة بين الطبقات وعمق صخور القاعدة والخامات الفلزية.</p></div>
+  </div>
+  <div class="formula">ρ<sub>a</sub> = 2πa (ΔV / I)</div>
+ </section>
+
+ <section id="schl">
+  <div class="section-head"><div><div class="eyebrow">06 · ترتيب الأقطاب</div><h2>تشكيل شلمبرجر Schlumberger</h2><p>المسافة بين قطبي الجهد أصغر من المسافة بين قطبي التيار.</p></div></div>
+  <div class="visual">
+   <div class="scene"><div class="ground"></div><div class="horizon"></div>
+    <div class="electrode" style="left:7%"></div><div class="electrode" style="left:45%;height:55px;top:39%;background:#ffc66d"></div><div class="electrode" style="left:55%;height:55px;top:39%;background:#ffc66d"></div><div class="electrode" style="left:93%"></div>
+    <span class="label3d" style="left:4%">C1</span><span class="label3d" style="left:42%">P1</span><span class="label3d" style="left:52%">P2</span><span class="label3d" style="left:90%">C2</span>
+    <div class="flowline"></div><div class="flowline two"></div>
+   </div><div class="visual-caption">تصور ثلاثي الأبعاد بأسلوب CSS: قطبا الجهد قريبان من مركز التشكيل، وقطبا التيار أبعد منهما.</div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+   <div class="card"><h3>الترتيب العام</h3><p>تكون المسافة بين قطبي الجهد صغيرة مقارنة بالمسافة بين قطبي التيار، ويقع قطبا الجهد خارج مركز التشكيل في الحالة العامة الموصوفة بالملزمة.</p></div>
+   <div class="card"><h3>الترتيب المتناظر</h3><p>يكون مركز التشكيل في منتصف المسافة بين قطبي الجهد، لذلك X = 0، وتستخدم صيغة شلمبرجر المتناظرة.</p></div>
+   <div class="card"><h3>المسح الجانبي</h3><p>تستخدم أقطاب التيار بمسافات كبيرة وثابتة، وتحرك أقطاب الجهد على طول مسار المسح. مناسب للتراكيب القريبة من السطح والكسور والصدوع.</p></div>
+   <div class="card"><h3>المسح العمودي</h3><p>تبقى أقطاب الجهد حول مركز التشكيل، وتحرك أقطاب التيار بعيداً عن المركز على مراحل مع تسجيل قراءة عند كل زيادة.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>خطوات العمل الحقلي المذكورة في الملزمة</h3>
+   <div class="steps"><div class="step">تبدأ المسافة بين قطبي الجهد بـ 2 m.</div><div class="step">تزاد المسافة بين قطبي التيار 2L تدريجياً: 10، 20، 30، 40 ... حتى 100 m.</div><div class="step">عندما تصبح قراءة الجهد واطئة جداً، تزاد المسافة بين قطبي الجهد إلى 10 m.</div><div class="step">تستأنف زيادة المسافة بين قطبي التيار بدءاً من 20 m، ثم تستمر القراءات.</div></div>
+  </div>
+ </section>
+
+ <section id="compare">
+  <div class="section-head"><div><div class="eyebrow">07 · مراجعة سريعة</div><h2>فنر أم شلمبرجر؟</h2></div></div>
+  <div class="card"><table><thead><tr><th>وجه المقارنة</th><th>فنر Wenner</th><th>شلمبرجر Schlumberger</th></tr></thead><tbody>
+   <tr><td>ترتيب الأقطاب</td><td>أربعة أقطاب متساوية التباعد</td><td>قطبا الجهد أقرب إلى المركز من قطبي التيار</td></tr>
+   <tr><td>المسافة</td><td>a ثابتة بين كل قطبين متجاورين في التشكيل</td><td>تتغير المسافة بين قطبي التيار على مراحل</td></tr>
+   <tr><td>المسح الجانبي</td><td>تحريك التشكيل كاملاً</td><td>يمكن تحريك قطبي الجهد مع ثبات قطبي التيار</td></tr>
+   <tr><td>المسح العمودي</td><td>توسيع التشكيل حول مركز ثابت</td><td>توسيع المسافة بين قطبي التيار مع ثبات قطبي الجهد</td></tr>
+  </tbody></table></div>
+ </section>
+
+ <section id="quiz">
+  <div class="section-head"><div><div class="eyebrow">08 · التقييم الذاتي</div><h2>اختبر فهمك</h2><p>اختر إجابة واحدة، وستظهر لك نتيجة فورية.</p></div></div>
+  <div class="card" id="quizbox"><div class="quiz-q" id="question"></div><div class="quiz-options" id="options"></div><div class="feedback" id="feedback"></div><button class="secondary" id="next" onclick="nextQ()" style="display:none">السؤال التالي</button></div>
+ </section>
+ <footer>إعداد تعليمي مبني على ملف «الطريقة الكهربائية.pdf» · مبادئ الجيوفيزياء<br>الرسوم المتحركة توضيحية وليست بديلاً عن الأشكال الأصلية في الملزمة.</footer>
+</main>
+</div>
+<script>
+const qs=[
+ {q:"ما وحدة قياس المقاومية النوعية؟",o:["Ω","Ω·m","A","V"],a:1,e:"المقاومية النوعية تقاس أوم.متر (Ω·m)."},
+ {q:"أي ترتيب تكون فيه المسافات بين الأقطاب الأربعة متساوية؟",o:["شلمبرجر","فنر","VLF","SP"],a:1,e:"في تشكيل فنر تكون المسافات بين الأقطاب الأربعة متساوية."},
+ {q:"ماذا يحدث للمقاومية عادة عند زيادة ملوحة الماء؟",o:["تزداد","تنخفض","لا تتغير","تصبح صفراً"],a:1,e:"زيادة الأملاح الذائبة تزيد التوصيلية، فتقل المقاومية."},
+ {q:"في المسح العمودي VES، ما الذي يبقى ثابتاً في تشكيل فنر؟",o:["مركز التشكيل","المسافة بين كل الأقطاب","قطب واحد فقط","فرق الجهد"],a:0,e:"يبقى مركز التشكيل ثابتاً وتزداد المسافات حوله."},
+ {q:"ما العلاقة العامة للمقاومية الظاهرية؟",o:["ρa = I/ΔV","ρa = K × ΔV/I","ρa = ΔV × I","ρa = K × I"],a:1,e:"تساوي المقاومية الظاهرية العامل الهندسي مضروباً في ΔV/I."},
+ {q:"في شلمبرجر المتناظر تكون قيمة X:",o:["1","a","0","2L"],a:2,e:"في الترتيب المتناظر يكون X = 0."}
+];let qi=0,score=0,answered=false;
+function drawQ(){answered=false;let q=qs[qi];document.getElementById('question').textContent=`السؤال ${qi+1} من ${qs.length}: ${q.q}`;document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';let box=document.getElementById('options');box.innerHTML='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>answer(i,b);box.appendChild(b)})}
+function answer(i,b){if(answered)return;answered=true;let q=qs[qi];let bs=document.querySelectorAll('#options button');bs[q.a].classList.add('correct');if(i===q.a){score++;document.getElementById('feedback').textContent='إجابة صحيحة. '+q.e}else{b.classList.add('wrong');document.getElementById('feedback').textContent='ليست الإجابة الصحيحة. '+q.e}document.getElementById('next').style.display='inline-block';document.getElementById('next').textContent=qi===qs.length-1?'عرض النتيجة':'السؤال التالي'}
+function nextQ(){if(qi<qs.length-1){qi++;drawQ()}else{document.getElementById('quizbox').innerHTML=`<h3>انتهى الاختبار</h3><p>نتيجتك: <b style="color:var(--cyan);font-size:24px">${score} / ${qs.length}</b></p><p>راجع المفاهيم والقوانين التي أخطأت فيها ثم أعد الاختبار.</p><button onclick="qi=0;score=0;drawQ()">إعادة الاختبار</button>`}}
+function filterConcepts(){let s=document.getElementById('search').value.trim().toLowerCase();document.querySelectorAll('.concept').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(s)?'block':'none')}
+drawQ();
+const links=[...document.querySelectorAll('#nav a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));window.addEventListener('scroll',()=>{let current=sections.filter(s=>s&&s.getBoundingClientRect().top<150).pop();links.forEach(a=>a.classList.toggle('active',current&&a.getAttribute('href')==='#'+current.id))});
+</script>
+</body>
+</html>
